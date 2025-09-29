@@ -1,0 +1,28 @@
+===== Resume =====
+Name: Rubiga D
+Email: rubiga@gmail.com
+Phone: 9025648098
+
+Summary:
+Enthusiastic Computer Science graduate with strong problem-solving skills. 
+
+Education:
+- BE CSE
+
+Experience:
+- TCS - Software Developer 
+
+Skills:
+- Python, Java , C++ , HTML, CSS, PHP , MERN stack
+
+Projects:
+- PHC Tracker - That tracks the primary health centres of all villages in a disctricts and giveupdate to ddhs of that district
+
+Certifications:
+- IBM Generative AI 
+
+Achievements:
+- College Level Hackathon - 3rd place
+
+Extracurriculars:
+- Office Bearer at ISTE 

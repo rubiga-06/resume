@@ -1,0 +1,32 @@
+===== Resume =====
+Name: Savitha Sree
+Email: savitha@gmail.com
+Phone: 9025678908
+
+Summary:
+Ethsiastic Computer Science Student who is interested in Logical Thinking and Problem Solving 
+
+Education:
+- BE CSE - Kongu Engineering College , ME Data Science - KEC
+
+Experience:
+- Java Developer - TCS 
+
+Skills:
+- Java, C++, MERN Stack
+
+Projects:
+- PHC Tracker, Library Management
+
+Certifications:
+- Generative AI - IBM , STEM - NASSCOM
+
+Achievements:
+- 2K24 Hackathon winner
+
+Extracurriculars:
+- Documentation team at ISTE 
+
+LinkedIn: https://www.linkedin.com/in/rubiga-d-987654321/
+GitHub: https://github.com/rubiga-06
+Leetcode: https://leetcode.com/u/Rubiga_06/
