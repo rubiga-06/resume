@@ -1,11 +1,10 @@
 import java.io.*;
-import java.util.*; 
+import java.util.*;
 
 class Resume {
     String fullName;
     String email;
     String phone;
-    String summary; 
     List<String> education = new ArrayList<>();
     List<String> experience = new ArrayList<>();
     List<String> skills = new ArrayList<>();
@@ -18,6 +17,7 @@ class Resume {
     String codingPlatformName;
     String codingPlatformLink;
 }
+
 class User {
     String username;
     String password;
@@ -28,6 +28,7 @@ class User {
         this.resume = new Resume();
     }
 }
+
 public class ResumeBuilderApp {
     static Scanner sc = new Scanner(System.in);
     static Map<String, User> userData = new HashMap<>();
@@ -40,9 +41,14 @@ public class ResumeBuilderApp {
             System.out.println("2. Login");
             System.out.println("3. Exit");
             System.out.print("Choose an option: ");
-            int choice = sc.nextInt();
+            int choice ;
+            choice = sc.nextInt();
             sc.nextLine();
-
+            if(choice <1 || choice >3) {
+                System.out.println("Invalid input! Please enter a number.");
+                sc.nextLine();
+                continue;
+            }
             switch (choice) {
                 case 1 -> signUp();
                 case 2 -> login();
@@ -68,7 +74,6 @@ public class ResumeBuilderApp {
 
         User newUser = new User(username, password);
         userData.put(username, newUser);
-        saveResumeToTxt(newUser);
         System.out.println("Sign Up successful!");
     }
 
@@ -80,162 +85,125 @@ public class ResumeBuilderApp {
 
         if (userData.containsKey(username) && userData.get(username).password.equals(password)) {
             System.out.println("Login successful! Welcome " + username);
-            userMenu(username);
+            fillResume(userData.get(username));
+
         } else {
             System.out.println("Login failed!");
         }
     }
 
-    static void userMenu(String username) {
-        User user = userData.get(username);
+    static boolean isValidEmail(String email) {
+        
+        return email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
+    }
+
+    static boolean isValidPhone(String phone) {
+        
+        return phone.matches("^[6-9]\\d{9}$");
+    }
+
+    static void fillResume(User user) {
         Resume resume = user.resume;
 
-        while (true) {
-            System.out.println("\n--- Resume Menu ---");
-            System.out.println("1. Add Personal Info");
-            System.out.println("2. Add Summary / Objective");
-            System.out.println("3. Add Education");
-            System.out.println("4. Add Experience");
-            System.out.println("5. Add Skills");
-            System.out.println("6. Add Projects");
-            System.out.println("7. Add Certifications");
-            System.out.println("8. Add Achievements");
-            System.out.println("9. Add Extracurriculars");
-            System.out.println("10. Add Social / Coding Profiles"); 
-            System.out.println("11. Logout");
-            System.out.print("Choose an option: ");
-            int choice = sc.nextInt();
-            sc.nextLine();
+        System.out.println("\n--- Fill Resume Details ---");
 
-            switch (choice) {
-                case 1 -> addPersonalInfo(resume, user);
-                case 2 -> addSummary(resume, user);
-                case 3 -> addEducation(resume, user);
-                case 4 -> addExperience(resume, user);
-                case 5 -> addSkills(resume, user);
-                case 6 -> addProjects(resume, user);
-                case 7 -> addCertifications(resume, user);
-                case 8 -> addAchievements(resume, user);
-                case 9 -> addExtracurriculars(resume, user);
-                case 10 -> addSocialProfiles(resume, user); 
-                case 11 -> {
-                    System.out.println("Logging out...");
-                    saveResumeToTxt(user);
-                    return;
-                }
-                default -> System.out.println("Invalid option!");
+        System.out.print("Full Name: ");
+        resume.fullName = sc.nextLine();       
+        while (true) {
+            System.out.print("Email: ");
+            String email = sc.nextLine();
+            if (isValidEmail(email)) {
+                resume.email = email;
+                break;
+            } else {
+                System.out.println("❌ Invalid email format. Please try again.");
             }
         }
-    }
 
-    static void addPersonalInfo(Resume resume, User user) {
-        System.out.print("Full Name: ");
-        resume.fullName = sc.nextLine();
-        System.out.print("Email: ");
-        resume.email = sc.nextLine();
-        System.out.print("Phone: ");
-        resume.phone = sc.nextLine();
-        saveResumeToTxt(user);
-        System.out.println("Personal info added!");
-    }
+        while (true) {
+            System.out.print("Phone (10 digits): ");
+            String phone = sc.nextLine();
+            if (isValidPhone(phone)) {
+                resume.phone = phone;
+                break;
+            } else {
+                System.out.println("❌ Invalid phone number. Enter a valid 10-digit number starting with 6–9.");
+            }
+        }
+        
+        System.out.println("Enter Education details (type 'done' to finish): ");
+        while (true) {
+            String edu = sc.nextLine();
+            if (edu.equalsIgnoreCase("done")) break;
+            resume.education.add(edu);
+        }
 
-    static void addSummary(Resume resume, User user) {
-        System.out.print("Enter career summary/objective: ");
-        resume.summary = sc.nextLine();
-        saveResumeToTxt(user);
-        System.out.println("Summary added!");
-    }
+        System.out.println("Enter Experience details (type 'done' to finish): ");
+        while (true) {
+            String exp = sc.nextLine();
+            if (exp.equalsIgnoreCase("done")) break;
+            resume.experience.add(exp);
+        }
 
-    static void addEducation(Resume resume, User user) {
-        System.out.print("Enter degree or course: ");
-        String edu = sc.nextLine();
-        resume.education.add(edu);
-        saveResumeToTxt(user);
-        System.out.println("Education added!");
-    }
+        System.out.println("Enter Skills (type 'done' to finish): ");
+        while (true) {
+            String skill = sc.nextLine();
+            if (skill.equalsIgnoreCase("done")) break;
+            resume.skills.add(skill);
+        }
 
-    static void addExperience(Resume resume, User user) {
-        System.out.print("Enter company/role: ");
-        String exp = sc.nextLine();
-        resume.experience.add(exp);
-        saveResumeToTxt(user);
-        System.out.println("Experience added!");
-    }
+        System.out.println("Enter Projects (type 'done' to finish): ");
+        while (true) {
+            String project = sc.nextLine();
+            if (project.equalsIgnoreCase("done")) break;
+            resume.projects.add(project);
+        }
 
-    static void addSkills(Resume resume, User user) {
-        System.out.print("Enter skill: ");
-        String skill = sc.nextLine();
-        resume.skills.add(skill);
-        saveResumeToTxt(user);
-        System.out.println("Skill added!");
-    }
+        System.out.println("Enter Certifications (type 'done' to finish): ");
+        while (true) {
+            String cert = sc.nextLine();
+            if (cert.equalsIgnoreCase("done")) break;
+            resume.certifications.add(cert);
+        }
 
-    static void addProjects(Resume resume, User user) {
-        System.out.print("Enter project title/description: ");
-        String project = sc.nextLine();
-        resume.projects.add(project);
-        saveResumeToTxt(user);
-        System.out.println("Project added!");
-    }
+        System.out.println("Enter Achievements (type 'done' to finish): ");
+        while (true) {
+            String ach = sc.nextLine();
+            if (ach.equalsIgnoreCase("done")) break;
+            resume.achievements.add(ach);
+        }
 
-    static void addCertifications(Resume resume, User user) {
-        System.out.print("Enter certification/course: ");
-        String cert = sc.nextLine();
-        resume.certifications.add(cert);
-        saveResumeToTxt(user);
-        System.out.println("Certification added!");
-    }
+        System.out.println("Enter Extracurricular Activities (type 'done' to finish): ");
+        while (true) {
+            String extra = sc.nextLine();
+            if (extra.equalsIgnoreCase("done")) break;
+            resume.extracurriculars.add(extra);
+        }
 
-    static void addAchievements(Resume resume, User user) {
-        System.out.print("Enter achievement/award: ");
-        String ach = sc.nextLine();
-        resume.achievements.add(ach);
-        saveResumeToTxt(user);
-        System.out.println("Achievement added!");
-    }
-
-    static void addExtracurriculars(Resume resume, User user) {
-        System.out.print("Enter extracurricular activity: ");
-        String extra = sc.nextLine();
-        resume.extracurriculars.add(extra);
-        saveResumeToTxt(user);
-        System.out.println("Extracurricular activity added!");
-    }
-
-    // NEW: Add Social / Coding Profiles
-    static void addSocialProfiles(Resume resume, User user) {
         System.out.print("Enter LinkedIn profile link: ");
         resume.linkedin = sc.nextLine();
-
         System.out.print("Enter GitHub profile link: ");
         resume.github = sc.nextLine();
-
         System.out.print("Enter coding platform name (e.g., LeetCode, Codeforces): ");
         resume.codingPlatformName = sc.nextLine();
-
         System.out.print("Enter " + resume.codingPlatformName + " profile link: ");
         resume.codingPlatformLink = sc.nextLine();
 
         saveResumeToTxt(user);
-        System.out.println("Social / coding profiles added!");
+        System.out.println("\n✅ Resume completed and saved successfully!");
     }
-
 
     static void saveResumeToTxt(User user) {
         try {
             File folder = new File(DATA_FOLDER);
             if (!folder.exists()) folder.mkdir();
-
+            
             try (BufferedWriter bw = new BufferedWriter(new FileWriter(DATA_FOLDER + "/" + user.username + ".txt"))) {
                 Resume r = user.resume;
                 bw.write("===== Resume =====\n");
-                bw.write("Name: " + (r.fullName != null ? r.fullName : "") + "\n");
-                bw.write("Email: " + (r.email != null ? r.email : "") + "\n");
-                bw.write("Phone: " + (r.phone != null ? r.phone : "") + "\n\n");
-
-                if (r.summary != null && !r.summary.isEmpty()) {
-                    bw.write("Summary:\n" + r.summary + "\n\n");
-                }
+                bw.write("Name: " + r.fullName + "\n");
+                bw.write("Email: " + r.email + "\n");
+                bw.write("Phone: " + r.phone + "\n\n");
 
                 bw.write("Education:\n");
                 for (String edu : r.education) bw.write(". " + edu + "\n");
@@ -258,7 +226,6 @@ public class ResumeBuilderApp {
                 bw.write("\nExtracurriculars:\n");
                 for (String e : r.extracurriculars) bw.write(". " + e + "\n");
 
-                // NEW: Social / Coding Profiles
                 if (r.linkedin != null && !r.linkedin.isEmpty()) bw.write("\nLinkedIn: " + r.linkedin + "\n");
                 if (r.github != null && !r.github.isEmpty()) bw.write("GitHub: " + r.github + "\n");
                 if (r.codingPlatformName != null && r.codingPlatformLink != null &&

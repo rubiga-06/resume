@@ -1,0 +1,46 @@
+===== Resume =====
+Name: Soumitha K
+Email: soumi@gmail.com
+Phone: 9025647809
+
+Summary:
+An IT Software Engineer is responsible for designing, developing, testing, and maintaining software applications and systems to meet organizational and user needs.
+
+Education:
+. BE - CSE - KONGU ENGINEERING COLLEGE
+. ME - DATA SCIENCE - UNIVERSITY OF TORONTO
+
+Experience:
+. Software Developer - TCS
+. Java Developer - Zoho
+
+Skills:
+. Python
+. C++
+. Java
+. HTML , CSS , PHP
+. MERN Stack
+. DBMS
+
+Projects:
+. PHC Tracker 
+. Finance ChatBot 
+. Tourist Management
+
+Certifications:
+. Generative AI - IBM
+. STEM - NASCOMM
+
+Achievements:
+. SIH Hackathon Winner - 2K25
+. Gen AI Hackathon 3rd Prize
+. Ideathon - 2K25 - Finalist
+
+Extracurriculars:
+. Badmiton Player
+. Executive Member - CSI
+. Good at Dancing
+
+LinkedIn: linkedin.com/in/soumi-123456
+GitHub: github.com/soumi-dev
+Leetcode: leetcode.com/soumi_coder
