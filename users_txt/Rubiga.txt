@@ -1,0 +1,30 @@
+===== Resume =====
+Name: saviths
+Email: savisree1206@gmail.com
+Phone: 9876543210
+
+Education:
+. Kongu engineering college BE-CSE
+
+Experience:
+. 2 years of experience in infosys
+
+Skills:
+. java 
+. aws
+
+Projects:
+. resume builder using java
+
+Certifications:
+. infosys certificate
+
+Achievements:
+. 2x in sih
+
+Extracurriculars:
+. sports
+
+LinkedIn: savitha.linkedin.com
+GitHub: savitha.github.com
+leetcode: savitha.leetcode.com

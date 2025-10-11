@@ -1,0 +1,33 @@
+===== Resume =====
+Name: Sharnika
+Email: sharnika@gmail.com
+Phone: 9074578909
+
+Education:
+. BE - IT
+
+Experience:
+. TCS - 2 years - Software Developer
+
+Skills:
+. Python
+. Java
+. Java Script
+. Data Structures
+. AWS
+
+Projects:
+. Library Management
+
+Certifications:
+. IBM - Gen AI
+
+Achievements:
+. Winner - Hackathon
+
+Extracurriculars:
+. sports
+
+LinkedIn: https://sharni.linked.in
+GitHub: htpps://sharni.github.com
+Codeforces: https://code.com

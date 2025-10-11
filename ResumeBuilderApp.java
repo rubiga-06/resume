@@ -116,7 +116,7 @@ public class ResumeBuilderApp {
                 resume.email = email;
                 break;
             } else {
-                System.out.println("❌ Invalid email format. Please try again.");
+                System.out.println("Invalid email format. Please try again.");
             }
         }
 
@@ -127,7 +127,7 @@ public class ResumeBuilderApp {
                 resume.phone = phone;
                 break;
             } else {
-                System.out.println("❌ Invalid phone number. Enter a valid 10-digit number starting with 6–9.");
+                System.out.println("Invalid phone number. Enter a valid 10-digit number starting with 6–9.");
             }
         }
         
@@ -190,7 +190,12 @@ public class ResumeBuilderApp {
         resume.codingPlatformLink = sc.nextLine();
 
         saveResumeToTxt(user);
-        System.out.println("\n✅ Resume completed and saved successfully!");
+        System.out.println("\nResume completed and saved successfully!");
+        int c;
+        System.out.println("Do you want to get job suggestions based on your skills ? (1 for Yes / 0 for No):");
+        c = sc.nextInt();
+        if(c==1)  JobSuggester.suggestJobs(user);
+        else System.out.println("Thank you for using the Resume Builder App!");
     }
 
     static void saveResumeToTxt(User user) {
